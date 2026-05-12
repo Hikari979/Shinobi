@@ -1,0 +1,123 @@
+{{!-- ══════════ ABA INVENTÁRIO ══════════ --}}
+<div class="tab inventario" data-group="primary" data-tab="inventario">
+
+  {{!-- Ryos --}}
+  <section class="ryos-block">
+    <div class="ryos-info">
+      <div class="field">
+        <label>💰 Ryos</label>
+        <input type="number" name="system.currency.ryos" value="{{system.currency.ryos}}" min="0" />
+      </div>
+      <div class="field">
+        <label>🏦 Ryos Guardados</label>
+        <input type="number" name="system.currency.ryosGuardados" value="{{system.currency.ryosGuardados}}" min="0" />
+      </div>
+    </div>
+  </section>
+
+  {{!-- Armaduras --}}
+  <section class="armor-block">
+    <h3 class="section-title">
+      <i class="fas fa-shield-alt"></i> Armaduras
+      <a class="item-create" data-type="armadura" title="Adicionar Armadura"><i class="fas fa-plus"></i></a>
+    </h3>
+    {{#if armaduras.length}}
+    <table class="inv-table">
+      <thead>
+        <tr>
+          <th>Armadura</th><th>Absorção</th><th>Dureza</th><th>Penalidade</th><th>Tipo</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each armaduras}}
+        <tr class="item" data-item-id="{{this._id}}">
+          <td><img src="{{this.img}}" width="20" height="20" /> <a class="item-edit">{{this.name}}</a></td>
+          <td>{{this.system.absorcao}}</td>
+          <td>{{this.system.dureza}}</td>
+          <td>{{this.system.penalidade}}</td>
+          <td>{{this.system.tipo}}</td>
+          <td class="item-actions">
+            <a class="item-edit" title="Editar"><i class="fas fa-edit"></i></a>
+            <a class="item-delete" title="Excluir"><i class="fas fa-trash"></i></a>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{else}}
+      <p class="empty-hint">Nenhuma armadura equipada.</p>
+    {{/if}}
+  </section>
+
+  {{!-- Armas --}}
+  <section class="weapons-block">
+    <h3 class="section-title">
+      <i class="fas fa-khanda"></i> Armamento
+      <a class="item-create" data-type="arma" title="Adicionar Arma"><i class="fas fa-plus"></i></a>
+    </h3>
+    {{#if armas.length}}
+    <table class="inv-table">
+      <thead>
+        <tr>
+          <th>Arma</th><th>Dano</th><th>Alcance</th><th>Crítico</th><th>Tipo</th><th>Qtd</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each armas}}
+        <tr class="item" data-item-id="{{this._id}}">
+          <td><img src="{{this.img}}" width="20" height="20" /> <a class="item-edit">{{this.name}}</a></td>
+          <td>{{this.system.dano}}</td>
+          <td>{{this.system.alcance}}</td>
+          <td>{{this.system.critico}}</td>
+          <td>{{this.system.tipo}}</td>
+          <td>
+            <input type="number" class="item-inline-edit" data-field="system.quantidade" value="{{this.system.quantidade}}" min="0" style="width:40px" />
+          </td>
+          <td class="item-actions">
+            <a class="item-roll" title="Atacar"><i class="fas fa-dice-d20"></i></a>
+            <a class="item-edit" title="Editar"><i class="fas fa-edit"></i></a>
+            <a class="item-delete" title="Excluir"><i class="fas fa-trash"></i></a>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{else}}
+      <p class="empty-hint">Nenhuma arma no inventário.</p>
+    {{/if}}
+  </section>
+
+  {{!-- Itens Gerais --}}
+  <section class="general-items-block">
+    <h3 class="section-title">
+      <i class="fas fa-box-open"></i> Itens Gerais
+      <a class="item-create" data-type="geral" title="Adicionar Item"><i class="fas fa-plus"></i></a>
+    </h3>
+    {{#if gerais.length}}
+    <table class="inv-table">
+      <thead>
+        <tr>
+          <th>Item</th><th>Quantidade</th><th>Descrição</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each gerais}}
+        <tr class="item" data-item-id="{{this._id}}">
+          <td><img src="{{this.img}}" width="20" height="20" /> <a class="item-edit">{{this.name}}</a></td>
+          <td>
+            <input type="number" class="item-inline-edit" data-field="system.quantidade" value="{{this.system.quantidade}}" min="0" style="width:40px" />
+          </td>
+          <td class="item-desc-cell">{{this.system.descricao}}</td>
+          <td class="item-actions">
+            <a class="item-edit" title="Editar"><i class="fas fa-edit"></i></a>
+            <a class="item-delete" title="Excluir"><i class="fas fa-trash"></i></a>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{else}}
+      <p class="empty-hint">Nenhum item no inventário.</p>
+    {{/if}}
+  </section>
+</div>

@@ -1,0 +1,150 @@
+{{!-- ══════════ ABA PODERES & APTIDÕES ══════════ --}}
+<div class="tab poderes" data-group="primary" data-tab="poderes">
+
+  {{!-- Pontos de Poder --}}
+  <section class="power-points-header">
+    <div class="pp-info">
+      <div class="pp-block">
+        <label>Pontos de Poder</label>
+        <span>Totais: <input type="number" name="system.pontosPoder.total" value="{{system.pontosPoder.total}}" min="0" class="small-input" /></span>
+        <span>Gastos: <input type="number" name="system.pontosPoder.gastos" value="{{system.pontosPoder.gastos}}" min="0" class="small-input" /></span>
+        <span class="sp-remaining">Restantes: {{sub system.pontosPoder.total system.pontosPoder.gastos}}</span>
+      </div>
+      <div class="pp-block">
+        <label>Limite de Poder</label>
+        <span class="limit-value">{{system.limitePoder}}</span>
+      </div>
+    </div>
+  </section>
+
+  {{!-- Poderes --}}
+  <section class="powers-block">
+    <h3 class="section-title">
+      <i class="fas fa-fire-alt"></i> Poderes
+      <a class="item-create" data-type="poder" title="Adicionar Poder"><i class="fas fa-plus"></i></a>
+    </h3>
+    {{#if poderes.length}}
+    <table class="powers-table">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Nível</th>
+          <th>Efeitos</th>
+          <th>Dano</th>
+          <th>Dureza</th>
+          <th>DIF</th>
+          <th>Alcance</th>
+          <th>Custo</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each poderes}}
+        <tr class="item" data-item-id="{{this._id}}">
+          <td>
+            <img src="{{this.img}}" width="20" height="20" />
+            <a class="item-edit">{{this.name}}</a>
+          </td>
+          <td>{{this.system.nivel}}</td>
+          <td class="power-effects">{{this.system.efeitos}}</td>
+          <td>{{this.system.dano}}</td>
+          <td>{{this.system.dureza}}</td>
+          <td>{{this.system.dificuldade}}</td>
+          <td>{{this.system.alcance}}</td>
+          <td>{{this.system.custo}}</td>
+          <td class="item-actions">
+            <a class="item-edit" title="Editar"><i class="fas fa-edit"></i></a>
+            <a class="item-delete" title="Excluir"><i class="fas fa-trash"></i></a>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{else}}
+      <p class="empty-hint">Nenhum poder adicionado.</p>
+    {{/if}}
+  </section>
+
+  {{!-- Aptidões --}}
+  <section class="aptitudes-block">
+    <h3 class="section-title">
+      <i class="fas fa-star"></i> Aptidões
+      <a class="item-create" data-type="aptidao" title="Adicionar Aptidão"><i class="fas fa-plus"></i></a>
+    </h3>
+    {{#if aptidoes.length}}
+    <table class="aptitudes-table">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Descrição</th>
+          <th>Custo</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each aptidoes}}
+        <tr class="item" data-item-id="{{this._id}}">
+          <td>
+            <img src="{{this.img}}" width="20" height="20" />
+            <a class="item-edit">{{this.name}}</a>
+          </td>
+          <td class="apt-desc">{{this.system.descricao}}</td>
+          <td>{{this.system.custo}}</td>
+          <td class="item-actions">
+            <a class="item-edit" title="Editar"><i class="fas fa-edit"></i></a>
+            <a class="item-delete" title="Excluir"><i class="fas fa-trash"></i></a>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{else}}
+      <p class="empty-hint">Nenhuma aptidão adicionada.</p>
+    {{/if}}
+  </section>
+
+  {{!-- Técnicas --}}
+  <section class="techniques-block">
+    <h3 class="section-title">
+      <i class="fas fa-hand-sparkles"></i> Técnicas / Jutsus
+      <a class="item-create" data-type="tecnica" title="Adicionar Técnica"><i class="fas fa-plus"></i></a>
+    </h3>
+    {{#if tecnicas.length}}
+    <table class="techniques-table">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Elemento</th>
+          <th>Rank</th>
+          <th>Custo Chakra</th>
+          <th>Dano</th>
+          <th>Alcance</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each tecnicas}}
+        <tr class="item" data-item-id="{{this._id}}">
+          <td>
+            <img src="{{this.img}}" width="20" height="20" />
+            <a class="item-edit">{{this.name}}</a>
+          </td>
+          <td>{{this.system.elemento}}</td>
+          <td>{{this.system.ranking}}</td>
+          <td>{{this.system.custoChakra}}</td>
+          <td>{{this.system.dano}}</td>
+          <td>{{this.system.alcance}}</td>
+          <td class="item-actions">
+            <a class="item-roll" title="Usar Técnica"><i class="fas fa-hand-sparkles"></i></a>
+            <a class="item-edit" title="Editar"><i class="fas fa-edit"></i></a>
+            <a class="item-delete" title="Excluir"><i class="fas fa-trash"></i></a>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{else}}
+      <p class="empty-hint">Nenhuma técnica adicionada.</p>
+    {{/if}}
+  </section>
+</div>

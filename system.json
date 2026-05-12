@@ -1,0 +1,43 @@
+{
+  "id": "shinobi-no-sekai",
+  "title": "Shinobi no Sekai",
+  "description": "Sistema completo de RPG baseado no universo Naruto — Shinobi no Sekai. Inclui rolagens automáticas 2d8, graus de dano, perícias, combate, poderes, inventário, missões e databook.",
+  "authors": [
+    {
+      "name": "Shinobi System Builder",
+      "flags": {}
+    }
+  ],
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "11",
+    "verified": "11",
+    "maximum": "11"
+  },
+  "esmodules": [
+    "module/shinobi-no-sekai.mjs"
+  ],
+  "styles": [
+    "css/shinobi.css"
+  ],
+  "languages": [
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json",
+      "flags": {}
+    }
+  ],
+  "socket": false,
+  "grid": {
+    "units": "m"
+  },
+  "primaryTokenAttribute": "attributes.vitalidade",
+  "secondaryTokenAttribute": "attributes.chakra",
+  "flags": {
+    "hotReload": {
+      "extensions": ["css", "html", "hbs", "json"],
+      "paths": ["templates", "css", "lang"]
+    }
+  }
+}

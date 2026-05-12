@@ -1,0 +1,156 @@
+{{!-- ══════════ ABA COMBATE ══════════ --}}
+<div class="tab combate" data-group="primary" data-tab="combate">
+
+  {{!-- Habilidades de Combate --}}
+  <section class="combat-abilities-block">
+    <h3 class="section-title"><i class="fas fa-fist-raised"></i> Habilidades de Combate</h3>
+    <table class="combat-table">
+      <thead>
+        <tr>
+          <th>Habilidade</th>
+          <th>Total</th>
+          <th>Base</th>
+          <th>Pontos</th>
+          <th>Atributo</th>
+          <th>Bônus</th>
+          <th>Rolar</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each system.abilities.combate}}
+        <tr>
+          <td class="combat-name">
+            <strong>{{lookup ../config.combatAbilities @key}}</strong>
+            <span class="combat-key">({{@key}})</span>
+          </td>
+          <td class="combat-total">{{this.total}}</td>
+          <td>
+            <input type="number" name="system.abilities.combate.{{@key}}.base" value="{{this.base}}" min="0" />
+          </td>
+          <td>
+            <input type="number" name="system.abilities.combate.{{@key}}.value" value="{{this.value}}" min="0" />
+          </td>
+          <td class="combat-attr">{{lookup (lookup ../system.abilities this.ability) "total"}}</td>
+          <td>
+            <input type="number" name="system.abilities.combate.{{@key}}.bonus" value="{{this.bonus}}" />
+          </td>
+          <td>
+            <a class="rollable combat-roll-btn" data-roll-type="combat" data-key="{{@key}}" title="Rolar {{@key}}">
+              <i class="fas fa-dice-d20"></i>
+            </a>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </section>
+
+  {{!-- Reação de Esquiva --}}
+  <section class="dodge-block">
+    <h3 class="section-title"><i class="fas fa-shield-alt"></i> Reação de Esquiva: <span class="big-value">{{system.attributes.reacaoEsquiva.total}}</span></h3>
+    <div class="dodge-detail">
+      <div class="field">
+        <label>Bônus Extra</label>
+        <input type="number" name="system.attributes.reacaoEsquiva.bonus" value="{{system.attributes.reacaoEsquiva.bonus}}" />
+      </div>
+      <div class="field">
+        <label>Variável (padrão 9)</label>
+        <input type="number" name="system.attributes.reacaoEsquiva.variavel" value="{{system.attributes.reacaoEsquiva.variavel}}" />
+      </div>
+    </div>
+  </section>
+
+  {{!-- Calculadora de Danos --}}
+  <section class="damage-calc-block">
+    <h3 class="section-title"><i class="fas fa-bomb"></i> Calculadora de Danos</h3>
+    <p class="calc-info">Clique para rolar 2d8 e calcular graus de dano automaticamente.</p>
+    <div class="damage-calc-grid">
+
+      <div class="damage-calc-item">
+        <span class="dc-label">Dano Corpo a Corpo (FOR/2)</span>
+        <span class="dc-base">Base: {{system.abilities.for.half}}</span>
+        <a class="calc-damage-roll" data-base-damage="{{system.abilities.for.half}}" data-label="Dano CC (Força)">
+          <i class="fas fa-dice"></i> Rolar Grau
+        </a>
+      </div>
+
+      <div class="damage-calc-item">
+        <span class="dc-label">Dano à Distância (DES/2)</span>
+        <span class="dc-base">Base: {{system.abilities.des.half}}</span>
+        <a class="calc-damage-roll" data-base-damage="{{system.abilities.des.half}}" data-label="Dano CD (Destreza)">
+          <i class="fas fa-dice"></i> Rolar Grau
+        </a>
+      </div>
+
+      <div class="damage-calc-item">
+        <span class="dc-label">Dano Espírito (ESP/2)</span>
+        <span class="dc-base">Base: {{system.abilities.esp.half}}</span>
+        <a class="calc-damage-roll" data-base-damage="{{system.abilities.esp.half}}" data-label="Dano (Espírito)">
+          <i class="fas fa-dice"></i> Rolar Grau
+        </a>
+      </div>
+
+    </div>
+
+    {{!-- Tabela de Referência de Graus --}}
+    <div class="grade-reference">
+      <h4>Tabela de Graus de Dano (2d8)</h4>
+      <table class="grade-table">
+        <thead>
+          <tr>
+            <th>2~3</th><th>4~8</th><th>9~11</th><th>12~14</th><th>15~16</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="grade-fail">Falha</td>
+            <td class="grade-g1">Grau 1</td>
+            <td class="grade-g2">Grau 2</td>
+            <td class="grade-g3">Grau 3</td>
+            <td class="grade-g4">Grau 4</td>
+          </tr>
+          <tr>
+            <td class="grade-fail">×0</td>
+            <td class="grade-g1">×1</td>
+            <td class="grade-g2">×2</td>
+            <td class="grade-g3">×3</td>
+            <td class="grade-g4">×4</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {{!-- Armas equipadas --}}
+  <section class="equipped-weapons">
+    <h3 class="section-title"><i class="fas fa-khanda"></i> Armas Equipadas</h3>
+    {{#if armas.length}}
+    <table class="weapon-table">
+      <thead>
+        <tr>
+          <th>Arma</th><th>Dano</th><th>Alcance</th><th>Crítico</th><th>Tipo</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each armas}}
+        <tr class="item" data-item-id="{{this._id}}">
+          <td class="weapon-name">
+            <img src="{{this.img}}" width="20" height="20" />
+            <a class="item-edit">{{this.name}}</a>
+          </td>
+          <td>{{this.system.dano}}</td>
+          <td>{{this.system.alcance}}</td>
+          <td>{{this.system.critico}}</td>
+          <td>{{this.system.tipo}}</td>
+          <td>
+            <a class="item-roll" title="Atacar"><i class="fas fa-dice-d20"></i></a>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{else}}
+      <p class="empty-hint">Nenhuma arma equipada. Adicione na aba Inventário.</p>
+    {{/if}}
+  </section>
+</div>

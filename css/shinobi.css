@@ -1,0 +1,1211 @@
+/* ═══════════════════════════════════════════════════
+   SHINOBI NO SEKAI — Foundry VTT v11 System CSS
+   Theme: Naruto-inspired dark with orange accents
+   ═══════════════════════════════════════════════════ */
+
+:root {
+  --shinobi-bg: #1a1a2e;
+  --shinobi-bg-light: #16213e;
+  --shinobi-bg-card: #0f3460;
+  --shinobi-accent: #e94560;
+  --shinobi-orange: #f39c12;
+  --shinobi-gold: #f1c40f;
+  --shinobi-green: #2ecc71;
+  --shinobi-blue: #3498db;
+  --shinobi-purple: #9b59b6;
+  --shinobi-text: #ecf0f1;
+  --shinobi-text-dim: #95a5a6;
+  --shinobi-border: #2c3e50;
+  --shinobi-input-bg: #1e2a3a;
+  --shinobi-hp: #e74c3c;
+  --shinobi-chakra: #3498db;
+  --shinobi-shadow: rgba(0,0,0,0.3);
+}
+
+/* ── GLOBAL SHEET ── */
+.shinobi-no-sekai .shinobi-sheet {
+  background: linear-gradient(135deg, var(--shinobi-bg) 0%, var(--shinobi-bg-light) 100%);
+  color: var(--shinobi-text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 13px;
+  border: 2px solid var(--shinobi-accent);
+  border-radius: 8px;
+}
+
+.shinobi-no-sekai .window-content {
+  background: transparent;
+  padding: 0;
+}
+
+.shinobi-no-sekai input,
+.shinobi-no-sekai select,
+.shinobi-no-sekai textarea {
+  background: var(--shinobi-input-bg);
+  color: var(--shinobi-text);
+  border: 1px solid var(--shinobi-border);
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 12px;
+}
+
+.shinobi-no-sekai input:focus,
+.shinobi-no-sekai select:focus,
+.shinobi-no-sekai textarea:focus {
+  border-color: var(--shinobi-orange);
+  outline: none;
+  box-shadow: 0 0 4px var(--shinobi-orange);
+}
+
+.shinobi-no-sekai input[type="number"] {
+  width: 50px;
+  text-align: center;
+}
+
+.shinobi-no-sekai input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--shinobi-orange);
+}
+
+.small-input {
+  width: 45px !important;
+}
+
+/* ── HEADER ── */
+.shinobi-sheet .sheet-header {
+  display: flex;
+  gap: 12px;
+  padding: 10px 14px;
+  background: linear-gradient(90deg, rgba(233,69,96,0.15) 0%, rgba(15,52,96,0.8) 100%);
+  border-bottom: 2px solid var(--shinobi-accent);
+  align-items: flex-start;
+}
+
+.shinobi-sheet .header-portrait {
+  flex: 0 0 80px;
+}
+
+.shinobi-sheet .header-portrait img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid var(--shinobi-orange);
+  box-shadow: 0 2px 8px var(--shinobi-shadow);
+}
+
+.shinobi-sheet .header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.shinobi-sheet .char-name input {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--shinobi-orange);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--shinobi-orange);
+  width: 100%;
+  padding: 0 0 2px 0;
+  margin-bottom: 6px;
+}
+
+.shinobi-sheet .header-fields {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.shinobi-sheet .header-fields .field label {
+  font-size: 9px;
+  text-transform: uppercase;
+  color: var(--shinobi-text-dim);
+  letter-spacing: 0.5px;
+  display: block;
+}
+
+.shinobi-sheet .header-fields .field input,
+.shinobi-sheet .header-fields .field select {
+  width: 100%;
+  font-size: 11px;
+}
+
+/* ── RESOURCE BARS ── */
+.shinobi-sheet .header-bars {
+  flex: 0 0 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resource-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.resource-bar label {
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.resource-bar .bar-inputs {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.resource-bar .bar-inputs input {
+  width: 45px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.resource-bar .sep {
+  color: var(--shinobi-text-dim);
+}
+
+.resource-bar .bar-max {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.hp-bar label { color: var(--shinobi-hp); }
+.chakra-bar label { color: var(--shinobi-chakra); }
+.hp-bar .bar-max { color: var(--shinobi-hp); }
+.chakra-bar .bar-max { color: var(--shinobi-chakra); }
+
+.bar-track {
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.hp-fill { background: linear-gradient(90deg, #c0392b, #e74c3c); height: 100%; transition: width 0.3s; }
+.chakra-fill { background: linear-gradient(90deg, #2980b9, #3498db); height: 100%; transition: width 0.3s; }
+
+/* ── TABS ── */
+.shinobi-sheet .sheet-tabs {
+  display: flex;
+  background: var(--shinobi-bg);
+  border-bottom: 2px solid var(--shinobi-border);
+  padding: 0;
+  margin: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.shinobi-sheet .sheet-tabs .item {
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--shinobi-text-dim);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.shinobi-sheet .sheet-tabs .item:hover {
+  color: var(--shinobi-text);
+  background: rgba(255,255,255,0.05);
+}
+
+.shinobi-sheet .sheet-tabs .item.active {
+  color: var(--shinobi-orange);
+  border-bottom-color: var(--shinobi-orange);
+}
+
+.shinobi-sheet .sheet-tabs .item i {
+  margin-right: 4px;
+}
+
+/* ── SHEET BODY ── */
+.shinobi-sheet .sheet-body {
+  padding: 10px 14px;
+  overflow-y: auto;
+  max-height: calc(100% - 180px);
+}
+
+.shinobi-sheet .sheet-body > .tab {
+  display: none;
+}
+
+.shinobi-sheet .sheet-body > .tab.active {
+  display: block;
+}
+
+/* ── SECTION TITLES ── */
+.section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--shinobi-orange);
+  border-bottom: 1px solid var(--shinobi-border);
+  padding-bottom: 4px;
+  margin: 14px 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.section-title i {
+  color: var(--shinobi-accent);
+}
+
+.section-title a {
+  margin-left: auto;
+  color: var(--shinobi-green);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.section-title a:hover {
+  color: #27ae60;
+}
+
+/* ── DETAIL GRID ── */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.detail-grid .field label {
+  font-size: 9px;
+  text-transform: uppercase;
+  color: var(--shinobi-text-dim);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.detail-grid .field input,
+.detail-grid .field select {
+  width: 100%;
+}
+
+/* ── ATTRIBUTES GRID ── */
+.attributes-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.attribute-card {
+  background: var(--shinobi-bg-card);
+  border: 1px solid var(--shinobi-border);
+  border-radius: 6px;
+  padding: 8px;
+  text-align: center;
+  position: relative;
+  transition: border-color 0.2s;
+}
+
+.attribute-card:hover {
+  border-color: var(--shinobi-orange);
+}
+
+.attr-label {
+  display: block;
+  font-size: 9px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--shinobi-orange);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.attr-value-row input {
+  width: 40px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--shinobi-border);
+  color: var(--shinobi-text);
+}
+
+.attr-total {
+  display: block;
+  font-size: 11px;
+  color: var(--shinobi-green);
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+.attr-half {
+  display: block;
+  font-size: 10px;
+  color: var(--shinobi-text-dim);
+}
+
+.attr-bonus-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.attr-bonus-row label {
+  font-size: 8px;
+  color: var(--shinobi-text-dim);
+  text-transform: uppercase;
+}
+
+.attr-bonus-row input {
+  width: 32px;
+  font-size: 10px;
+}
+
+.attribute-card .rollable {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  color: var(--shinobi-text-dim);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.attribute-card .rollable:hover {
+  color: var(--shinobi-orange);
+}
+
+/* ── ENERGY GRID ── */
+.energy-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.energy-item {
+  background: var(--shinobi-bg-card);
+  border-radius: 4px;
+  padding: 6px 8px;
+  text-align: center;
+}
+
+.energy-item label {
+  display: block;
+  font-size: 9px;
+  text-transform: uppercase;
+  color: var(--shinobi-text-dim);
+  margin-bottom: 2px;
+}
+
+.energy-value {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--shinobi-gold);
+}
+
+.energy-value.rollable {
+  cursor: pointer;
+}
+
+.energy-value.rollable:hover {
+  color: var(--shinobi-orange);
+}
+
+.energy-item input[type="number"],
+.energy-item input[type="text"] {
+  width: 60px;
+  text-align: center;
+}
+
+/* ── QUICK CALCS ── */
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.calc-item {
+  background: var(--shinobi-bg-card);
+  border-radius: 4px;
+  padding: 6px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.calc-item label {
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--shinobi-orange);
+}
+
+.calc-item span {
+  font-size: 11px;
+  color: var(--shinobi-text-dim);
+}
+
+.calc-value {
+  font-weight: bold;
+  color: var(--shinobi-gold) !important;
+  font-size: 14px !important;
+}
+
+/* ── COMBAT TABLE ── */
+.combat-table,
+.skills-table,
+.inv-table,
+.powers-table,
+.aptitudes-table,
+.techniques-table,
+.missions-table,
+.weapon-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+.combat-table th,
+.skills-table th,
+.inv-table th,
+.powers-table th,
+.aptitudes-table th,
+.techniques-table th,
+.missions-table th,
+.weapon-table th {
+  font-size: 9px;
+  text-transform: uppercase;
+  color: var(--shinobi-text-dim);
+  letter-spacing: 0.5px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--shinobi-border);
+  text-align: center;
+}
+
+.combat-table td,
+.skills-table td,
+.inv-table td,
+.powers-table td,
+.aptitudes-table td,
+.techniques-table td,
+.missions-table td,
+.weapon-table td {
+  padding: 3px 5px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  text-align: center;
+  font-size: 12px;
+}
+
+.combat-table tbody tr:hover,
+.skills-table tbody tr:hover,
+.inv-table tbody tr:hover,
+.powers-table tbody tr:hover,
+.weapon-table tbody tr:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+.combat-name {
+  text-align: left !important;
+}
+
+.combat-total {
+  font-weight: bold;
+  font-size: 16px;
+  color: var(--shinobi-gold);
+}
+
+.combat-key {
+  font-size: 10px;
+  color: var(--shinobi-text-dim);
+  margin-left: 4px;
+}
+
+.combat-attr {
+  color: var(--shinobi-blue);
+  font-weight: bold;
+}
+
+.combat-roll-btn {
+  cursor: pointer;
+  color: var(--shinobi-accent);
+  font-size: 16px;
+}
+
+.combat-roll-btn:hover {
+  color: #ff6b81;
+}
+
+/* ── DODGE ── */
+.dodge-block .big-value {
+  font-size: 20px;
+  color: var(--shinobi-gold);
+  margin-left: 8px;
+}
+
+.dodge-detail {
+  display: flex;
+  gap: 16px;
+}
+
+.dodge-detail .field label {
+  font-size: 10px;
+  color: var(--shinobi-text-dim);
+  display: block;
+}
+
+/* ── DAMAGE CALCULATOR ── */
+.calc-info {
+  font-size: 11px;
+  color: var(--shinobi-text-dim);
+  margin-bottom: 8px;
+}
+
+.damage-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.damage-calc-item {
+  background: var(--shinobi-bg-card);
+  border-radius: 6px;
+  padding: 10px;
+  text-align: center;
+  border: 1px solid var(--shinobi-border);
+}
+
+.dc-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--shinobi-text);
+  margin-bottom: 4px;
+}
+
+.dc-base {
+  display: block;
+  font-size: 12px;
+  color: var(--shinobi-gold);
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.calc-damage-roll {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--shinobi-accent);
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background 0.2s;
+  text-decoration: none;
+}
+
+.calc-damage-roll:hover {
+  background: #ff6b81;
+}
+
+/* ── GRADE REFERENCE TABLE ── */
+.grade-reference {
+  margin-top: 8px;
+}
+
+.grade-reference h4 {
+  font-size: 11px;
+  color: var(--shinobi-text-dim);
+  margin-bottom: 4px;
+}
+
+.grade-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.grade-table th, .grade-table td {
+  padding: 4px 8px;
+  border: 1px solid var(--shinobi-border);
+  font-size: 11px;
+}
+
+.grade-fail { background: rgba(231,76,60,0.3); color: #e74c3c; font-weight: bold; }
+.grade-g1 { background: rgba(241,196,15,0.2); color: #f1c40f; font-weight: bold; }
+.grade-g2 { background: rgba(46,204,113,0.2); color: #2ecc71; font-weight: bold; }
+.grade-g3 { background: rgba(52,152,219,0.2); color: #3498db; font-weight: bold; }
+.grade-g4 { background: rgba(155,89,182,0.2); color: #9b59b6; font-weight: bold; }
+
+/* ── SKILLS TAB ── */
+.skill-points-header {
+  background: var(--shinobi-bg-card);
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.sp-info {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sp-info label {
+  font-weight: 700;
+  color: var(--shinobi-orange);
+  margin-right: 8px;
+}
+
+.sp-remaining {
+  font-weight: bold;
+  color: var(--shinobi-green);
+}
+
+.skill-name {
+  text-align: left !important;
+  font-weight: 500;
+}
+
+.skill-total {
+  font-weight: bold;
+  color: var(--shinobi-gold);
+  font-size: 13px;
+}
+
+.skill-half {
+  color: var(--shinobi-blue);
+}
+
+.skill-attr {
+  color: var(--shinobi-text-dim);
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.skill-blocked td {
+  opacity: 0.5;
+}
+
+.blocked-x {
+  color: var(--shinobi-accent);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.trained-mark {
+  color: var(--shinobi-accent);
+  font-weight: bold;
+}
+
+.social-points {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.social-points label {
+  font-weight: 600;
+  color: var(--shinobi-text-dim);
+}
+
+/* ── ROLLABLE ── */
+.rollable {
+  cursor: pointer;
+  color: var(--shinobi-text-dim);
+  transition: color 0.2s;
+  text-decoration: none;
+}
+
+.rollable:hover {
+  color: var(--shinobi-orange);
+}
+
+/* ── POWERS TAB ── */
+.power-points-header {
+  background: var(--shinobi-bg-card);
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.pp-info {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pp-block label {
+  font-weight: 700;
+  color: var(--shinobi-orange);
+  margin-right: 8px;
+}
+
+.limit-value {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--shinobi-gold);
+}
+
+.power-effects {
+  font-size: 11px;
+  text-align: left !important;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.apt-desc {
+  text-align: left !important;
+  font-size: 11px;
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── ITEM ACTIONS ── */
+.item-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.item-actions a {
+  cursor: pointer;
+  color: var(--shinobi-text-dim);
+  font-size: 12px;
+}
+
+.item-actions a:hover {
+  color: var(--shinobi-accent);
+}
+
+/* ── INVENTORY ── */
+.ryos-block {
+  background: var(--shinobi-bg-card);
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.ryos-info {
+  display: flex;
+  gap: 24px;
+}
+
+.ryos-info .field label {
+  font-weight: 700;
+  color: var(--shinobi-gold);
+  margin-right: 6px;
+}
+
+.ryos-info .field input {
+  width: 80px;
+}
+
+.inv-table td img {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.inv-table .item-edit {
+  cursor: pointer;
+  color: var(--shinobi-text);
+  text-decoration: none;
+}
+
+.inv-table .item-edit:hover {
+  color: var(--shinobi-orange);
+}
+
+.item-desc-cell {
+  text-align: left !important;
+  font-size: 11px;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── WEAPON TABLE ── */
+.weapon-name {
+  text-align: left !important;
+}
+
+.weapon-name img {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* ── MISSIONS ── */
+.missions-header {
+  margin-bottom: 8px;
+}
+
+.missions-meta {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: var(--shinobi-bg-card);
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.missions-meta .field label {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--shinobi-text-dim);
+}
+
+.meta-value {
+  font-weight: bold;
+  color: var(--shinobi-gold);
+  font-size: 14px;
+}
+
+.missions-table input[type="text"] {
+  width: 100%;
+}
+
+.btn-add {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 14px;
+  background: var(--shinobi-green);
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.btn-add:hover {
+  background: #27ae60;
+}
+
+/* ── DATABOOK ── */
+.databook-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.databook-profile {
+  display: flex;
+  gap: 12px;
+  grid-column: 1 / -1;
+  background: var(--shinobi-bg-card);
+  border-radius: 8px;
+  padding: 12px;
+  align-items: center;
+}
+
+.db-portrait img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid var(--shinobi-orange);
+}
+
+.db-identity h2 {
+  color: var(--shinobi-orange);
+  font-size: 22px;
+  margin: 0 0 6px 0;
+}
+
+.db-detail {
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.db-detail strong {
+  color: var(--shinobi-text-dim);
+}
+
+.db-identity input {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.databook-bio,
+.databook-curiosities,
+.databook-notes {
+  background: var(--shinobi-bg-card);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.databook-bio h4,
+.databook-curiosities h4,
+.databook-notes h4,
+.databook-powermap h4 {
+  color: var(--shinobi-orange);
+  font-size: 12px;
+  margin: 0 0 6px 0;
+}
+
+.databook-bio textarea,
+.databook-curiosities textarea,
+.databook-notes textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.databook-powermap {
+  grid-column: 1 / -1;
+  background: var(--shinobi-bg-card);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.power-map-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.pm-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pm-label {
+  font-size: 10px;
+  width: 70px;
+  text-align: right;
+  color: var(--shinobi-text-dim);
+  font-weight: 600;
+}
+
+.pm-bar-track {
+  flex: 1;
+  height: 10px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.pm-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--shinobi-accent), var(--shinobi-orange));
+  border-radius: 5px;
+  transition: width 0.3s;
+}
+
+.pm-val {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--shinobi-gold);
+  width: 20px;
+}
+
+/* ── EMPTY HINTS ── */
+.empty-hint {
+  text-align: center;
+  color: var(--shinobi-text-dim);
+  font-style: italic;
+  padding: 10px;
+}
+
+/* ── CHAT MESSAGE STYLES ── */
+.shinobi-degree {
+  padding: 6px 10px;
+  border-radius: 4px;
+  margin-top: 6px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.shinobi-degree-fail {
+  background: rgba(231,76,60,0.3);
+  color: #e74c3c;
+  border: 1px solid #e74c3c;
+}
+
+.shinobi-degree-grade1 {
+  background: rgba(241,196,15,0.2);
+  color: #f1c40f;
+  border: 1px solid #f1c40f;
+}
+
+.shinobi-degree-grade2 {
+  background: rgba(46,204,113,0.2);
+  color: #2ecc71;
+  border: 1px solid #2ecc71;
+}
+
+.shinobi-degree-grade3 {
+  background: rgba(52,152,219,0.2);
+  color: #3498db;
+  border: 1px solid #3498db;
+}
+
+.shinobi-degree-grade4 {
+  background: rgba(155,89,182,0.2);
+  color: #9b59b6;
+  border: 1px solid #9b59b6;
+}
+
+.shinobi-critical {
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--shinobi-accent);
+  animation: pulse 0.6s ease-in-out infinite alternate;
+  margin-top: 4px;
+}
+
+@keyframes pulse {
+  from { opacity: 0.7; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+.degree-label {
+  font-size: 13px;
+}
+
+.degree-dice {
+  font-size: 11px;
+  margin-left: 6px;
+  opacity: 0.8;
+}
+
+.degree-damage {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+/* ── ITEM CARD IN CHAT ── */
+.shinobi-item-card {
+  background: var(--shinobi-bg-card);
+  border-radius: 6px;
+  padding: 8px;
+  border: 1px solid var(--shinobi-border);
+}
+
+.shinobi-item-card header h3 {
+  margin: 0 0 6px 0;
+  color: var(--shinobi-orange);
+  font-size: 14px;
+}
+
+.shinobi-item-card header h3 img {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.card-detail {
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+
+.card-detail strong {
+  color: var(--shinobi-text-dim);
+}
+
+.card-desc {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--shinobi-text-dim);
+  border-top: 1px solid var(--shinobi-border);
+  padding-top: 4px;
+}
+
+/* ── ITEM SHEET STYLING ── */
+.shinobi-no-sekai.sheet.item {
+  background: var(--shinobi-bg);
+  color: var(--shinobi-text);
+}
+
+.shinobi-no-sekai.sheet.item .sheet-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-bottom: 2px solid var(--shinobi-accent);
+}
+
+.shinobi-no-sekai.sheet.item .sheet-header img {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  border: 2px solid var(--shinobi-orange);
+}
+
+.shinobi-no-sekai.sheet.item .sheet-header h1 {
+  flex: 1;
+}
+
+.shinobi-no-sekai.sheet.item .sheet-header h1 input {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--shinobi-orange);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--shinobi-orange);
+  width: 100%;
+}
+
+.shinobi-no-sekai.sheet.item .form-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 0 10px;
+}
+
+.shinobi-no-sekai.sheet.item .form-group label {
+  flex: 0 0 120px;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--shinobi-text-dim);
+}
+
+.shinobi-no-sekai.sheet.item .form-group input,
+.shinobi-no-sekai.sheet.item .form-group select,
+.shinobi-no-sekai.sheet.item .form-group textarea {
+  flex: 1;
+}
+
+.shinobi-no-sekai.sheet.item .form-group input[type="number"] {
+  width: 80px;
+  flex: 0 0 80px;
+}
+
+.shinobi-no-sekai.sheet.item .form-group input[type="checkbox"] {
+  flex: 0 0 20px;
+}
+
+.shinobi-no-sekai.sheet.item .sheet-body {
+  padding: 10px;
+}
+
+/* ── SCROLLBAR ── */
+.shinobi-sheet ::-webkit-scrollbar {
+  width: 6px;
+}
+
+.shinobi-sheet ::-webkit-scrollbar-track {
+  background: var(--shinobi-bg);
+}
+
+.shinobi-sheet ::-webkit-scrollbar-thumb {
+  background: var(--shinobi-border);
+  border-radius: 3px;
+}
+
+.shinobi-sheet ::-webkit-scrollbar-thumb:hover {
+  background: var(--shinobi-accent);
+}

@@ -1,0 +1,22 @@
+<form class="shinobi-no-sekai sheet item item-armadura" autocomplete="off">
+  <header class="sheet-header">
+    <img src="{{item.img}}" data-edit="img" title="{{item.name}}" />
+    <h1><input name="name" type="text" value="{{item.name}}" placeholder="Nome da Armadura" /></h1>
+  </header>
+  <nav class="sheet-tabs tabs" data-group="primary">
+    <a class="item" data-tab="descricao">Descrição</a>
+    <a class="item" data-tab="detalhes">Detalhes</a>
+  </nav>
+  <section class="sheet-body">
+    <div class="tab" data-group="primary" data-tab="descricao">
+      <div class="form-group"><label>Descrição</label><textarea name="system.descricao" rows="6">{{system.descricao}}</textarea></div>
+    </div>
+    <div class="tab" data-group="primary" data-tab="detalhes">
+      <div class="form-group"><label>Absorção</label><input type="number" name="system.absorcao" value="{{system.absorcao}}" /></div>
+      <div class="form-group"><label>Dureza</label><input type="number" name="system.dureza" value="{{system.dureza}}" /></div>
+      <div class="form-group"><label>Penalidade</label><input type="number" name="system.penalidade" value="{{system.penalidade}}" /></div>
+      <div class="form-group"><label>Tipo</label><input type="text" name="system.tipo" value="{{system.tipo}}" /></div>
+      <div class="form-group"><label>Compartimentos</label><input type="number" name="system.compartimentos" value="{{system.compartimentos}}" min="0" /></div>
+    </div>
+  </section>
+</form>

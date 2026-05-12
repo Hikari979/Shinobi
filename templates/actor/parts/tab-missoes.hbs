@@ -1,0 +1,62 @@
+{{!-- ══════════ ABA MISSÕES ══════════ --}}
+<div class="tab missoes" data-group="primary" data-tab="missoes">
+
+  <section class="missions-header">
+    <h3 class="section-title"><i class="fas fa-scroll"></i> Registro de Missões</h3>
+    <div class="missions-meta">
+      <div class="field">
+        <label>EXP Total</label>
+        <input type="number" name="system.expTotal" value="{{system.expTotal}}" min="0" />
+      </div>
+      <div class="field">
+        <label>NC Atual</label>
+        <span class="meta-value">{{system.details.nivelCampanha}}</span>
+      </div>
+      <div class="field">
+        <label>Patente</label>
+        <span class="meta-value">{{system.details.nivelShinobi}}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="missions-list">
+    <table class="missions-table">
+      <thead>
+        <tr>
+          <th>Título da Missão</th>
+          <th>Rank</th>
+          <th>EXP</th>
+          <th>Observações</th>
+          <th>Recompensas</th>
+          <th>Ryos</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each system.missoes}}
+        <tr>
+          <td><input type="text" name="system.missoes.{{@index}}.titulo" value="{{this.titulo}}" /></td>
+          <td>
+            <select name="system.missoes.{{@index}}.rank">
+              <option value="-" {{#if (eq this.rank "-")}}selected{{/if}}>-</option>
+              <option value="D" {{#if (eq this.rank "D")}}selected{{/if}}>D</option>
+              <option value="C" {{#if (eq this.rank "C")}}selected{{/if}}>C</option>
+              <option value="B" {{#if (eq this.rank "B")}}selected{{/if}}>B</option>
+              <option value="A" {{#if (eq this.rank "A")}}selected{{/if}}>A</option>
+              <option value="S" {{#if (eq this.rank "S")}}selected{{/if}}>S</option>
+            </select>
+          </td>
+          <td><input type="number" name="system.missoes.{{@index}}.exp" value="{{this.exp}}" min="0" style="width:50px" /></td>
+          <td><input type="text" name="system.missoes.{{@index}}.observacoes" value="{{this.observacoes}}" /></td>
+          <td><input type="text" name="system.missoes.{{@index}}.recompensas" value="{{this.recompensas}}" /></td>
+          <td><input type="number" name="system.missoes.{{@index}}.ryos" value="{{this.ryos}}" min="0" style="width:60px" /></td>
+          <td>
+            <a class="delete-missao" data-index="{{@index}}" title="Remover Missão"><i class="fas fa-trash"></i></a>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    <a class="add-missao btn-add"><i class="fas fa-plus"></i> Adicionar Missão</a>
+  </section>
+</div>

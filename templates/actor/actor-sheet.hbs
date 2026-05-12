@@ -1,0 +1,83 @@
+<form class="shinobi-sheet {{cssClass}}" autocomplete="off">
+
+  {{!-- ══════════ HEADER ══════════ --}}
+  <header class="sheet-header">
+    <div class="header-portrait">
+      <img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" />
+    </div>
+    <div class="header-info">
+      <h1 class="char-name">
+        <input name="name" type="text" value="{{actor.name}}" placeholder="Nome do Ninja" />
+      </h1>
+      <div class="header-fields">
+        <div class="field">
+          <label>Clã / Hijutsu</label>
+          <input type="text" name="system.details.cla" value="{{system.details.cla}}" />
+        </div>
+        <div class="field">
+          <label>Patente</label>
+          <select name="system.details.nivelShinobi">
+            {{#each config.patentes}}
+              <option value="{{@key}}" {{#if (eq @key ../system.details.nivelShinobi)}}selected{{/if}}>{{this}}</option>
+            {{/each}}
+          </select>
+        </div>
+        <div class="field">
+          <label>NC</label>
+          <input type="number" name="system.details.nivelCampanha" value="{{system.details.nivelCampanha}}" min="1" />
+        </div>
+        <div class="field">
+          <label>Vila</label>
+          <input type="text" name="system.details.vilaAtuante" value="{{system.details.vilaAtuante}}" />
+        </div>
+      </div>
+    </div>
+    <div class="header-bars">
+      <div class="resource-bar hp-bar">
+        <label>♥ Vitalidade</label>
+        <div class="bar-inputs">
+          <input type="number" name="system.attributes.vitalidade.value" value="{{system.attributes.vitalidade.value}}" min="0" max="{{system.attributes.vitalidade.max}}" />
+          <span class="sep">/</span>
+          <span class="bar-max">{{system.attributes.vitalidade.max}}</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill hp-fill" style="width: {{#if system.attributes.vitalidade.max}}{{mul (mul (sub 1 (sub 1 (mul (sub system.attributes.vitalidade.value 0) (sub 1 0)))) 0) 0}}{{else}}0{{/if}}%"></div>
+        </div>
+      </div>
+      <div class="resource-bar chakra-bar">
+        <label>✦ Chakra</label>
+        <div class="bar-inputs">
+          <input type="number" name="system.attributes.chakra.value" value="{{system.attributes.chakra.value}}" min="0" max="{{system.attributes.chakra.max}}" />
+          <span class="sep">/</span>
+          <span class="bar-max">{{system.attributes.chakra.max}}</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill chakra-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {{!-- ══════════ TABS ══════════ --}}
+  <nav class="sheet-tabs tabs" data-group="primary">
+    <a class="item" data-tab="principal"><i class="fas fa-user"></i> Principal</a>
+    <a class="item" data-tab="combate"><i class="fas fa-fist-raised"></i> Combate</a>
+    <a class="item" data-tab="pericias"><i class="fas fa-book"></i> Perícias</a>
+    <a class="item" data-tab="poderes"><i class="fas fa-fire"></i> Poderes</a>
+    <a class="item" data-tab="inventario"><i class="fas fa-suitcase"></i> Inventário</a>
+    <a class="item" data-tab="missoes"><i class="fas fa-scroll"></i> Missões</a>
+    <a class="item" data-tab="databook"><i class="fas fa-id-card"></i> Databook</a>
+  </nav>
+
+  {{!-- ══════════ BODY ══════════ --}}
+  <section class="sheet-body">
+    {{> "systems/shinobi-no-sekai/templates/actor/parts/tab-principal.hbs"}}
+    {{> "systems/shinobi-no-sekai/templates/actor/parts/tab-combate.hbs"}}
+    {{> "systems/shinobi-no-sekai/templates/actor/parts/tab-pericias.hbs"}}
+    {{> "systems/shinobi-no-sekai/templates/actor/parts/tab-poderes.hbs"}}
+    {{> "systems/shinobi-no-sekai/templates/actor/parts/tab-inventario.hbs"}}
+    {{> "systems/shinobi-no-sekai/templates/actor/parts/tab-missoes.hbs"}}
+    {{> "systems/shinobi-no-sekai/templates/actor/parts/tab-databook.hbs"}}
+  </section>
+
+</form>

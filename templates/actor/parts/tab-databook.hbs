@@ -1,0 +1,59 @@
+{{!-- ══════════ ABA DATABOOK ══════════ --}}
+<div class="tab databook" data-group="primary" data-tab="databook">
+
+  <section class="databook-header">
+    <h3 class="section-title"><i class="fas fa-id-card"></i> Página do Databook</h3>
+  </section>
+
+  <div class="databook-layout">
+    {{!-- Perfil --}}
+    <div class="databook-profile">
+      <div class="db-portrait">
+        <img src="{{actor.img}}" />
+      </div>
+      <div class="db-identity">
+        <h2>{{actor.name}}</h2>
+        <div class="db-detail"><strong>Clã / Hijutsu:</strong> {{system.details.cla}}</div>
+        <div class="db-detail"><strong>Patente:</strong> {{system.details.nivelShinobi}}</div>
+        <div class="db-detail"><strong>Jeito Ninja:</strong></div>
+        <input type="text" name="system.details.jeitoNinja" value="{{system.details.jeitoNinja}}" placeholder="Seu jeito ninja..." />
+      </div>
+    </div>
+
+    {{!-- Biografia --}}
+    <div class="databook-bio">
+      <h4><i class="fas fa-feather-alt"></i> Biografia</h4>
+      <textarea name="system.details.biografia" rows="8" placeholder="Escreva a história do personagem...">{{system.details.biografia}}</textarea>
+    </div>
+
+    {{!-- Mapa de Poder (visual representation) --}}
+    <div class="databook-powermap">
+      <h4><i class="fas fa-chart-radar"></i> Mapa de Poder (Máx 5)</h4>
+      <div class="power-map-grid">
+        {{#each system.abilities}}
+          {{#if (neq @key "combate")}}
+          <div class="pm-stat">
+            <span class="pm-label">{{lookup_ability_label @key}}</span>
+            <div class="pm-bar-track">
+              <div class="pm-bar-fill" style="width: {{mul (mul this.value 20) 1}}%"></div>
+            </div>
+            <span class="pm-val">{{this.value}}</span>
+          </div>
+          {{/if}}
+        {{/each}}
+      </div>
+    </div>
+
+    {{!-- Curiosidades --}}
+    <div class="databook-curiosities">
+      <h4><i class="fas fa-lightbulb"></i> Curiosidades</h4>
+      <textarea name="system.details.curiosidades" rows="8" placeholder="Curiosidades sobre o personagem...">{{system.details.curiosidades}}</textarea>
+    </div>
+
+    {{!-- Anotações --}}
+    <div class="databook-notes">
+      <h4><i class="fas fa-sticky-note"></i> Anotações</h4>
+      <textarea name="system.details.anotacoes" rows="6" placeholder="Anotações livres...">{{system.details.anotacoes}}</textarea>
+    </div>
+  </div>
+</div>

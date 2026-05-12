@@ -1,0 +1,125 @@
+{{!-- ══════════ ABA PRINCIPAL ══════════ --}}
+<div class="tab principal" data-group="primary" data-tab="principal">
+
+  {{!-- Detalhes pessoais --}}
+  <section class="detail-grid">
+    <div class="field">
+      <label>Gênero</label>
+      <input type="text" name="system.details.genero" value="{{system.details.genero}}" />
+    </div>
+    <div class="field">
+      <label>Idade</label>
+      <input type="text" name="system.details.idade" value="{{system.details.idade}}" />
+    </div>
+    <div class="field">
+      <label>Tendência</label>
+      <input type="text" name="system.details.tendencia" value="{{system.details.tendencia}}" />
+    </div>
+    <div class="field">
+      <label>Local de Nascimento</label>
+      <input type="text" name="system.details.vilaOrigem" value="{{system.details.vilaOrigem}}" />
+    </div>
+    <div class="field">
+      <label>Sexualidade</label>
+      <input type="text" name="system.details.sexualidade" value="{{system.details.sexualidade}}" />
+    </div>
+    <div class="field">
+      <label>Tamanho</label>
+      <select name="system.details.tamanho">
+        {{#each config.tamanhos}}
+          <option value="{{@key}}" {{#if (eq @key ../system.details.tamanho)}}selected{{/if}}>{{this}}</option>
+        {{/each}}
+      </select>
+    </div>
+  </section>
+
+  {{!-- ATRIBUTOS --}}
+  <section class="attributes-block">
+    <h3 class="section-title"><i class="fas fa-star"></i> Atributos</h3>
+    <div class="attributes-grid">
+      {{#each system.abilities}}
+        {{#if (neq @key "combate")}}
+        <div class="attribute-card">
+          <span class="attr-label">{{lookup_ability_label @key}}</span>
+          <div class="attr-value-row">
+            <input type="number" name="system.abilities.{{@key}}.value" value="{{this.value}}" min="0" />
+          </div>
+          <span class="attr-total" title="Total (valor + bônus)">{{this.total}}</span>
+          <span class="attr-half" title="Metade">(½ {{this.half}})</span>
+          <div class="attr-bonus-row">
+            <label>Bônus</label>
+            <input type="number" name="system.abilities.{{@key}}.bonus" value="{{this.bonus}}" />
+          </div>
+          <a class="rollable" data-roll-type="ability" data-key="{{@key}}" title="Rolar {{lookup_ability_label @key}}">
+            <i class="fas fa-dice-d20"></i>
+          </a>
+        </div>
+        {{/if}}
+      {{/each}}
+    </div>
+  </section>
+
+  {{!-- ENERGIAS --}}
+  <section class="energies-block">
+    <h3 class="section-title"><i class="fas fa-heartbeat"></i> Energias & Status</h3>
+    <div class="energy-grid">
+      <div class="energy-item">
+        <label>Iniciativa</label>
+        <span class="energy-value rollable" data-roll-type="initiative" title="Rolar Iniciativa">
+          {{system.attributes.init.total}} <i class="fas fa-dice"></i>
+        </span>
+      </div>
+      <div class="energy-item">
+        <label>Deslocamento (m)</label>
+        <span class="energy-value">{{system.attributes.movement.andar}}</span>
+      </div>
+      <div class="energy-item">
+        <label>Reação de Esquiva</label>
+        <span class="energy-value">{{system.attributes.reacaoEsquiva.total}}</span>
+      </div>
+      <div class="energy-item">
+        <label>Alcance CC</label>
+        <input type="text" name="system.attributes.alcanceCC" value="{{system.attributes.alcanceCC}}" />
+      </div>
+      <div class="energy-item">
+        <label>Absorção</label>
+        <input type="number" name="system.attributes.absorcao.value" value="{{system.attributes.absorcao.value}}" min="0" />
+      </div>
+      <div class="energy-item">
+        <label>Dureza</label>
+        <input type="number" name="system.attributes.dureza.value" value="{{system.attributes.dureza.value}}" min="0" />
+      </div>
+      <div class="energy-item">
+        <label>Sangramento</label>
+        <input type="number" name="system.attributes.sangramento.value" value="{{system.attributes.sangramento.value}}" min="0" />
+      </div>
+      <div class="energy-item">
+        <label>Sensor</label>
+        <input type="checkbox" name="system.attributes.sensor" {{#if system.attributes.sensor}}checked{{/if}} />
+      </div>
+    </div>
+  </section>
+
+  {{!-- CÁLCULOS RÁPIDOS --}}
+  <section class="quick-calcs">
+    <h3 class="section-title"><i class="fas fa-calculator"></i> Cálculos Comuns</h3>
+    <div class="calc-grid">
+      <div class="calc-item">
+        <label>Dano Corporal</label>
+        <span>Dano de Arma + FOR/2</span>
+      </div>
+      <div class="calc-item">
+        <label>Dano à Distância</label>
+        <span>Dano de Arma + DES/2</span>
+      </div>
+      <div class="calc-item">
+        <label>Limite de Poder</label>
+        <span class="calc-value">{{system.limitePoder}}</span>
+      </div>
+      <div class="calc-item">
+        <label>Dano Base/Dureza</label>
+        <span>Nv.Usado + ESP/2 + Bônus</span>
+      </div>
+    </div>
+  </section>
+</div>

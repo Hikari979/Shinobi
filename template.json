@@ -1,0 +1,212 @@
+{
+  "Actor": {
+    "types": ["ninja", "npc"],
+    "template": {},
+    "ninja": {
+      "templates": [],
+      "abilities": {
+        "for": { "value": 0, "bonus": 0 },
+        "des": { "value": 0, "bonus": 0 },
+        "agi": { "value": 0, "bonus": 0 },
+        "per": { "value": 0, "bonus": 0 },
+        "vig": { "value": 0, "bonus": 0 },
+        "int": { "value": 0, "bonus": 0 },
+        "esp": { "value": 0, "bonus": 0 },
+        "car": { "value": 0, "bonus": 0 },
+        "man": { "value": 0, "bonus": 0 },
+        "combate": {
+          "CC": { "value": 0, "base": 3, "bonus": 0, "ability": "for" },
+          "CD": { "value": 0, "base": 3, "bonus": 0, "ability": "des" },
+          "ESQ": { "value": 0, "base": 3, "bonus": 0, "ability": "agi" },
+          "LM": { "value": 0, "base": 1, "bonus": 0, "ability": "per" }
+        }
+      },
+      "attributes": {
+        "vitalidade": {
+          "max": 30, "value": 30, "temp": 0, "tempmax": 0,
+          "mult": 3, "ability": "vig", "multNivel": 5, "bonus": 0
+        },
+        "chakra": {
+          "max": 10, "value": 10, "temp": 0, "tempmax": 0,
+          "mult": 3, "ability": "esp", "bonus": 0
+        },
+        "recursoExtra": {
+          "max": 0, "value": 0, "nome": "", "cor": "E74C3C"
+        },
+        "movement": {
+          "base": 10, "bonus": 0, "andar": 12, "ability": "agi", "divisor": 2
+        },
+        "init": {
+          "ability": "agi", "bonus": 0, "skill": "prontidao", "value": 0, "total": 0
+        },
+        "reacaoEsquiva": {
+          "value": 0, "bonus": 0, "variavel": 9, "total": 0
+        },
+        "absorcao": { "max": 0, "value": 0, "temp": 0, "tempmax": 0 },
+        "dureza": { "value": 0 },
+        "sangramento": { "value": 0 },
+        "alcanceCC": "1m",
+        "sensor": false
+      },
+      "details": {
+        "nivelCampanha": 4,
+        "nivelShinobi": "Genin",
+        "tamanho": "medio",
+        "nome": "",
+        "idade": "",
+        "cla": "",
+        "vilaOrigem": "",
+        "vilaAtuante": "",
+        "tendencia": "",
+        "genero": "",
+        "sexualidade": "",
+        "jeitoNinja": "",
+        "biografia": "",
+        "curiosidades": "",
+        "anotacoes": ""
+      },
+      "currency": { "ryos": 0, "ryosGuardados": 0 },
+      "pontosPoder": { "total": 0, "gastos": 0 },
+      "limitePoder": 2,
+      "pontosPericia": { "total": 0, "gastos": 0 },
+      "pontosSociais": { "manipulacao": 0, "carisma": 0 },
+      "skills": {
+        "geral": {
+          "acrobacia":       { "ability": "agi", "value": 0, "bonus": 0, "treinada": false, "perito": false },
+          "arte":            { "ability": "int", "value": 0, "bonus": 0, "treinada": false, "perito": false },
+          "atletismo":       { "ability": "for", "value": 0, "bonus": 0, "treinada": false, "perito": false },
+          "ciencias":        { "ability": "int", "value": 0, "bonus": 0, "treinada": false, "perito": false },
+          "concentracao":    { "ability": "int", "value": 0, "bonus": 0, "treinada": false, "perito": false },
+          "cultura":         { "ability": "int", "value": 0, "bonus": 0, "treinada": false, "perito": false },
+          "disfarce":        { "ability": "per", "value": 0, "bonus": 0, "treinada": false, "perito": false },
+          "escapar":         { "ability": "des", "value": 0, "bonus": 0, "treinada": false, "perito": false },
+          "furtividade":     { "ability": "agi", "value": 0, "bonus": 0, "treinada": false, "perito": false },
+          "lidarAnimais":    { "ability": "per", "value": 0, "bonus": 0, "treinada": true, "perito": false },
+          "mecanismo":       { "ability": "int", "value": 0, "bonus": 0, "treinada": true, "perito": false },
+          "medicina":        { "ability": "int", "value": 0, "bonus": 0, "treinada": true, "perito": false },
+          "ocultismo":       { "ability": "int", "value": 0, "bonus": 0, "treinada": true, "perito": false },
+          "prestidigitacao": { "ability": "des", "value": 0, "bonus": 0, "treinada": false, "perito": false },
+          "procurar":        { "ability": "per", "value": 0, "bonus": 0, "treinada": false, "perito": false },
+          "prontidao":       { "ability": "per", "value": 0, "bonus": 0, "treinada": false, "perito": false },
+          "rastrear":        { "ability": "per", "value": 0, "bonus": 0, "treinada": false, "perito": false },
+          "veneficio":       { "ability": "int", "value": 0, "bonus": 0, "treinada": true, "perito": false },
+          "voo":             { "ability": "agi", "value": 0, "bonus": 0, "treinada": true, "perito": false }
+        },
+        "social": {
+          "atuacao":      { "ability": "car", "value": 0, "bonus": 0, "custom": "arte" },
+          "mudarAtitude": { "ability": "man", "value": 0, "bonus": 0, "custom": "per" },
+          "barganha":     { "ability": "car", "value": 0, "bonus": 0, "custom": "per" },
+          "blefar":       { "ability": "man", "value": 0, "bonus": 0, "custom": "int" },
+          "intimidacao":  { "ability": "man", "value": 0, "bonus": 0, "custom": "per" },
+          "obterInfo":    { "ability": "car", "value": 0, "bonus": 0, "custom": "int" }
+        }
+      },
+      "missoes": [],
+      "expTotal": 0
+    },
+    "npc": {
+      "templates": [],
+      "abilities": {
+        "for": { "value": 0, "bonus": 0 },
+        "des": { "value": 0, "bonus": 0 },
+        "agi": { "value": 0, "bonus": 0 },
+        "per": { "value": 0, "bonus": 0 },
+        "vig": { "value": 0, "bonus": 0 },
+        "int": { "value": 0, "bonus": 0 },
+        "esp": { "value": 0, "bonus": 0 },
+        "car": { "value": 0, "bonus": 0 },
+        "man": { "value": 0, "bonus": 0 },
+        "combate": {
+          "CC": { "value": 0, "bonus": 0 },
+          "CD": { "value": 0, "bonus": 0 },
+          "ESQ": { "value": 0, "bonus": 0 },
+          "LM": { "value": 0, "bonus": 0 }
+        }
+      },
+      "attributes": {
+        "vitalidade": { "max": 10, "value": 10, "temp": 0, "tempmax": 0, "bonus": 0 },
+        "chakra": { "max": 10, "value": 10, "temp": 0, "tempmax": 0, "bonus": 0 },
+        "movement": { "base": 10, "bonus": 0, "andar": 10 },
+        "init": { "bonus": 0, "value": 0 },
+        "reacaoEsquiva": { "value": 0, "bonus": 0, "variavel": 9 },
+        "absorcao": { "max": 0, "value": 0, "temp": 0, "tempmax": 0 },
+        "dureza": { "value": 0 }
+      },
+      "details": {
+        "nivelCampanha": 4,
+        "nivelShinobi": "Genin",
+        "tamanho": "medio",
+        "nome": "",
+        "descricao": ""
+      }
+    }
+  },
+  "Item": {
+    "types": ["arma", "armadura", "geral", "aptidao", "poder", "tecnica"],
+    "templates": {
+      "base": { "descricao": "" }
+    },
+    "arma": {
+      "templates": ["base"],
+      "dano": 0,
+      "alcance": "",
+      "critico": "15~16",
+      "tipo": "C",
+      "quantidade": 1,
+      "compartimentos": 0,
+      "habilidadeCombate": "",
+      "bonusAtaque": 0,
+      "bonusDano": "",
+      "detalhes": ""
+    },
+    "armadura": {
+      "templates": ["base"],
+      "absorcao": 0,
+      "dureza": 0,
+      "penalidade": 0,
+      "tipo": "",
+      "compartimentos": 0
+    },
+    "geral": {
+      "templates": ["base"],
+      "quantidade": 1,
+      "porSlot": 1,
+      "compartimentos": 0,
+      "tipo": ""
+    },
+    "aptidao": {
+      "templates": ["base"],
+      "custo": 0,
+      "tipo": ""
+    },
+    "poder": {
+      "templates": ["base"],
+      "nivel": 0,
+      "efeitos": "",
+      "custo": 0,
+      "dano": 0,
+      "dureza": 0,
+      "dificuldade": 0,
+      "tamanho": "",
+      "alcance": ""
+    },
+    "tecnica": {
+      "templates": ["base"],
+      "custoChakra": "",
+      "tipoCustoChakra": "",
+      "elemento": "",
+      "ranking": "",
+      "tipoJutsu": "",
+      "dano": 0,
+      "dureza": 0,
+      "critico": 0,
+      "alcance": "",
+      "acao": "",
+      "duracao": "",
+      "alvo": "",
+      "dificuldade": "",
+      "selos": false,
+      "escalonaChakra": false
+    }
+  }
+}

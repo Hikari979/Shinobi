@@ -1,0 +1,106 @@
+{{!-- ══════════ ABA PERÍCIAS ══════════ --}}
+<div class="tab pericias" data-group="primary" data-tab="pericias">
+
+  {{!-- Pontos de Perícia --}}
+  <section class="skill-points-header">
+    <div class="sp-info">
+      <label>Pontos de Perícia</label>
+      <span>Totais: <input type="number" name="system.pontosPericia.total" value="{{system.pontosPericia.total}}" min="0" class="small-input" /></span>
+      <span>Gastos: <input type="number" name="system.pontosPericia.gastos" value="{{system.pontosPericia.gastos}}" min="0" class="small-input" /></span>
+      <span class="sp-remaining">Restantes: {{sub system.pontosPericia.total system.pontosPericia.gastos}}</span>
+    </div>
+  </section>
+
+  {{!-- Perícias Gerais --}}
+  <section class="skills-general-block">
+    <h3 class="section-title"><i class="fas fa-book-open"></i> Perícias Gerais</h3>
+    <table class="skills-table">
+      <thead>
+        <tr>
+          <th>Perícia</th>
+          <th>Total</th>
+          <th>=</th>
+          <th>½ Atrib.</th>
+          <th>Pontos</th>
+          <th>Bônus</th>
+          <th>Atrib.</th>
+          <th>Perito</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each system.skills.geral}}
+        <tr class="{{#if this.blocked}}skill-blocked{{/if}}">
+          <td class="skill-name">
+            {{lookup_skill_label @key}}
+            {{#if this.treinada}}<span class="trained-mark" title="Treinada">*</span>{{/if}}
+          </td>
+          <td class="skill-total">
+            {{#if this.blocked}}<span class="blocked-x">X</span>{{else}}{{this.total}}{{/if}}
+          </td>
+          <td>=</td>
+          <td class="skill-half">{{this.abilityMod}}</td>
+          <td>
+            <input type="number" name="system.skills.geral.{{@key}}.value" value="{{this.value}}" min="0" />
+          </td>
+          <td>
+            <input type="number" name="system.skills.geral.{{@key}}.bonus" value="{{this.bonus}}" />
+          </td>
+          <td class="skill-attr">{{lookup ../config.abilityAbbr this.ability}}</td>
+          <td>
+            <input type="checkbox" name="system.skills.geral.{{@key}}.perito" {{#if this.perito}}checked{{/if}} />
+          </td>
+          <td>
+            {{#unless this.blocked}}
+            <a class="rollable" data-roll-type="skill" data-key="{{@key}}" title="Rolar {{lookup_skill_label @key}}">
+              <i class="fas fa-dice-d20"></i>
+            </a>
+            {{/unless}}
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </section>
+
+  {{!-- Perícias Sociais --}}
+  <section class="skills-social-block">
+    <h3 class="section-title"><i class="fas fa-comments"></i> Perícias Sociais</h3>
+    <div class="social-points">
+      <span>Manipulação: <input type="number" name="system.pontosSociais.manipulacao" value="{{system.pontosSociais.manipulacao}}" min="0" class="small-input" /></span>
+      <span>Carisma: <input type="number" name="system.pontosSociais.carisma" value="{{system.pontosSociais.carisma}}" min="0" class="small-input" /></span>
+    </div>
+    <table class="skills-table social-table">
+      <thead>
+        <tr>
+          <th>Perícia</th>
+          <th>Total</th>
+          <th>Pontos</th>
+          <th>Bônus</th>
+          <th>Atrib.</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each system.skills.social}}
+        <tr>
+          <td class="skill-name">{{lookup_social_label @key}}</td>
+          <td class="skill-total">{{this.total}}</td>
+          <td>
+            <input type="number" name="system.skills.social.{{@key}}.value" value="{{this.value}}" min="0" />
+          </td>
+          <td>
+            <input type="number" name="system.skills.social.{{@key}}.bonus" value="{{this.bonus}}" />
+          </td>
+          <td class="skill-attr">{{lookup ../config.abilityAbbr this.ability}}</td>
+          <td>
+            <a class="rollable" data-roll-type="skill" data-key="{{@key}}" title="Rolar {{lookup_social_label @key}}">
+              <i class="fas fa-dice-d20"></i>
+            </a>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </section>
+</div>

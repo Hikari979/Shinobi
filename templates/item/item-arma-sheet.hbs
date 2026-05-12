@@ -1,0 +1,42 @@
+<form class="shinobi-no-sekai sheet item item-arma" autocomplete="off">
+  <header class="sheet-header">
+    <img src="{{item.img}}" data-edit="img" title="{{item.name}}" />
+    <h1><input name="name" type="text" value="{{item.name}}" placeholder="Nome da Arma" /></h1>
+  </header>
+
+  <nav class="sheet-tabs tabs" data-group="primary">
+    <a class="item" data-tab="descricao">Descrição</a>
+    <a class="item" data-tab="detalhes">Detalhes</a>
+  </nav>
+
+  <section class="sheet-body">
+    <div class="tab" data-group="primary" data-tab="descricao">
+      <div class="form-group">
+        <label>Descrição</label>
+        <textarea name="system.descricao" rows="6">{{system.descricao}}</textarea>
+      </div>
+    </div>
+    <div class="tab" data-group="primary" data-tab="detalhes">
+      <div class="form-group"><label>Dano</label><input type="number" name="system.dano" value="{{system.dano}}" /></div>
+      <div class="form-group"><label>Alcance</label><input type="text" name="system.alcance" value="{{system.alcance}}" /></div>
+      <div class="form-group"><label>Crítico</label><input type="text" name="system.critico" value="{{system.critico}}" /></div>
+      <div class="form-group">
+        <label>Tipo (C/D)</label>
+        <select name="system.tipo">
+          <option value="C" {{#if (eq system.tipo "C")}}selected{{/if}}>Corpo a Corpo</option>
+          <option value="D" {{#if (eq system.tipo "D")}}selected{{/if}}>Distância</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Hab. Combate</label>
+        <select name="system.habilidadeCombate">
+          <option value="CC" {{#if (eq system.habilidadeCombate "CC")}}selected{{/if}}>CC</option>
+          <option value="CD" {{#if (eq system.habilidadeCombate "CD")}}selected{{/if}}>CD</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Bônus Ataque</label><input type="number" name="system.bonusAtaque" value="{{system.bonusAtaque}}" /></div>
+      <div class="form-group"><label>Quantidade</label><input type="number" name="system.quantidade" value="{{system.quantidade}}" min="0" /></div>
+      <div class="form-group"><label>Compartimentos</label><input type="number" name="system.compartimentos" value="{{system.compartimentos}}" min="0" /></div>
+      <div class="form-group"><label>Detalhes</label><input type="text" name="system.detalhes" value="{{system.detalhes}}" /></div>
+    </div>
+  </section>
+</form>

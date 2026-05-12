@@ -1,0 +1,17 @@
+<form class="shinobi-no-sekai sheet item item-poder" autocomplete="off">
+  <header class="sheet-header">
+    <img src="{{item.img}}" data-edit="img" title="{{item.name}}" />
+    <h1><input name="name" type="text" value="{{item.name}}" placeholder="Nome do Poder" /></h1>
+  </header>
+  <section class="sheet-body">
+    <div class="form-group"><label>Descrição</label><textarea name="system.descricao" rows="4">{{system.descricao}}</textarea></div>
+    <div class="form-group"><label>Nível</label><input type="number" name="system.nivel" value="{{system.nivel}}" min="0" /></div>
+    <div class="form-group"><label>Efeitos</label><input type="text" name="system.efeitos" value="{{system.efeitos}}" /></div>
+    <div class="form-group"><label>Custo (PPs)</label><input type="number" name="system.custo" value="{{system.custo}}" min="0" /></div>
+    <div class="form-group"><label>Dano</label><input type="number" name="system.dano" value="{{system.dano}}" /></div>
+    <div class="form-group"><label>Dureza</label><input type="number" name="system.dureza" value="{{system.dureza}}" /></div>
+    <div class="form-group"><label>Dificuldade</label><input type="number" name="system.dificuldade" value="{{system.dificuldade}}" /></div>
+    <div class="form-group"><label>Tamanho</label><input type="text" name="system.tamanho" value="{{system.tamanho}}" /></div>
+    <div class="form-group"><label>Alcance</label><input type="text" name="system.alcance" value="{{system.alcance}}" /></div>
+  </section>
+</form>

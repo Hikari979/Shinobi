@@ -1,0 +1,23 @@
+{
+  "SHINOBI.AbilityFor": "Força",
+  "SHINOBI.AbilityDes": "Destreza",
+  "SHINOBI.AbilityAgi": "Agilidade",
+  "SHINOBI.AbilityPer": "Percepção",
+  "SHINOBI.AbilityVig": "Vigor",
+  "SHINOBI.AbilityInt": "Inteligência",
+  "SHINOBI.AbilityEsp": "Espírito",
+  "SHINOBI.AbilityCar": "Carisma",
+  "SHINOBI.AbilityMan": "Manipulação",
+  "SHINOBI.CombatCC": "Corpo a Corpo",
+  "SHINOBI.CombatCD": "Combate à Distância",
+  "SHINOBI.CombatESQ": "Esquiva",
+  "SHINOBI.CombatLM": "Lançar e Moldar",
+  "TYPES.Actor.ninja": "Ninja",
+  "TYPES.Actor.npc": "NPC",
+  "TYPES.Item.arma": "Arma",
+  "TYPES.Item.armadura": "Armadura",
+  "TYPES.Item.geral": "Item Geral",
+  "TYPES.Item.aptidao": "Aptidão",
+  "TYPES.Item.poder": "Poder",
+  "TYPES.Item.tecnica": "Técnica"
+}
